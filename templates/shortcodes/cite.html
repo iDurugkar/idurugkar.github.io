@@ -1,0 +1,13 @@
+{#- Parenthetical citation, like \citep: {{ cite(key="bowling2023, ng1999") }} -> [Bowling et al., 2023; Ng et al., 1999]
+    Entries come from the page's colocated .bib file (page.extra.bibliography, default "refs.bib"). -#}
+{%- import "macros/cite.html" as cite -%}
+{%- set bibfile = page.extra.bibliography | default(value="refs.bib") -%}
+{%- set bib = load_data(path=page.colocated_path ~ bibfile, format="bibtex") -%}
+[{%- for k in key | split(pat=",") -%}
+{%- set k = k | trim -%}
+{%- set matches = bib.bibliographies | filter(attribute="citation_key", value=k) -%}
+{%- if matches | length == 0 -%}{{ throw(message="cite: unknown key '" ~ k ~ "' in " ~ page.relative_path) }}{%- endif -%}
+{%- set e = matches | first -%}
+{%- if not loop.first %}; {% endif -%}
+<a class="cite" href="#ref-{{ k }}">{{ cite::short_authors(author=e.tags.author) }}, {{ e.tags.year }}</a>
+{%- endfor -%}]

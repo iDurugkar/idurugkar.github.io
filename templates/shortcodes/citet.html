@@ -1,0 +1,12 @@
+{#- Textual citation, like \citet: {{ citet(key="bowling2023") }} -> Bowling et al. (2023) -#}
+{%- import "macros/cite.html" as cite -%}
+{%- set bibfile = page.extra.bibliography | default(value="refs.bib") -%}
+{%- set bib = load_data(path=page.colocated_path ~ bibfile, format="bibtex") -%}
+{%- for k in key | split(pat=",") -%}
+{%- set k = k | trim -%}
+{%- set matches = bib.bibliographies | filter(attribute="citation_key", value=k) -%}
+{%- if matches | length == 0 -%}{{ throw(message="citet: unknown key '" ~ k ~ "' in " ~ page.relative_path) }}{%- endif -%}
+{%- set e = matches | first -%}
+{%- if not loop.first %}; {% endif -%}
+{{ cite::short_authors(author=e.tags.author) }} (<a class="cite" href="#ref-{{ k }}">{{ e.tags.year }}</a>)
+{%- endfor -%}

@@ -26,7 +26,7 @@ jobs:
       - name: Install Zola
         uses: taiki-e/install-action@v2
         with:
-          tool: zola@0.19.2  # pin to a stable release; bump as needed
+          tool: zola@0.22.1  # 0.23+ uses Tera 2, which the Apollo theme doesn't support yet
 
       - name: Build
         run: zola build

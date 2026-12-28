@@ -65,3 +65,36 @@
 .research-area h3 {
     margin-bottom: 0.4em;
 }
+
+/* Blog references (generated from colocated refs.bib by templates/blog-page.html) */
+.references ul {
+    list-style: none;
+    padding-left: 0;
+}
+.references li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+    margin-bottom: 0.5em;
+}
+
+/* Interactive reward-polytope figure (content/blog/three-kinds-of-rewards/polytope.js) */
+.rp { position: relative; margin: 1.5em 0; font-size: 0.9em; }
+.rp-controls { display: flex; flex-direction: column; gap: 0.5em; margin-bottom: 0.75em; }
+.rp-row { display: flex; flex-wrap: wrap; gap: 0.5em 1em; align-items: center; }
+.rp button {
+    font: inherit; padding: 0.25em 0.7em; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--border-color); background: var(--bg-1); color: var(--text-0);
+}
+.rp button[aria-pressed="true"] { border-color: var(--primary-color); color: var(--primary-color); }
+.rp input[type=range] { vertical-align: middle; width: 7em; }
+.rp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: 0.3em 1em; margin-top: 0.5em; }
+.rp-status { color: var(--text-1); font-variant-numeric: tabular-nums; }
+.rp-panels { display: flex; flex-wrap: wrap; gap: 1em; }
+.rp-panels figure { flex: 1 1 300px; margin: 0; min-width: 0; }
+.rp-panels svg { width: 100%; height: auto; display: block; }
+.rp-panels figcaption { font-size: 0.85em; color: var(--text-1); margin-top: 0.3em; }
+.rp-tip {
+    position: absolute; pointer-events: none; z-index: 2; padding: 0.3em 0.5em; border-radius: 4px;
+    background: var(--bg-1); border: 1px solid var(--border-color); color: var(--text-0);
+    font-size: 0.85em; font-variant-numeric: tabular-nums; white-space: nowrap;
+}

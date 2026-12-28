@@ -1,0 +1,32 @@
+{% extends "page.html" %}
+{% import "macros/cite.html" as cite %}
+
+{#- Blog posts: if the post has a colocated .bib file, append a References
+    section listing only the entries cited via the cite/citet shortcodes. -#}
+{% block main_content %}
+    {{ super() }}
+    {%- set bibfile = page.extra.bibliography | default(value="refs.bib") -%}
+    {%- set bibdir = page.colocated_path | default(value="") -%}
+    {%- set bibpath = bibdir ~ bibfile -%}
+    {%- set bib = load_data(path=bibpath, format="bibtex", required=false) -%}
+    {%- if page.colocated_path and bib -%}
+    {%- set cited = [] -%}
+    {%- for e in bib.bibliographies | sort(attribute="tags.author") -%}
+        {%- if page.content is containing('href="#ref-' ~ e.citation_key ~ '"') -%}
+            {%- set_global cited = cited | concat(with=e) -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- if cited | length > 0 %}
+    <main>
+        <section class="body references">
+            <h2 id="references">References</h2>
+            <ul>
+            {%- for e in cited %}
+                <li id="ref-{{ e.citation_key }}">{{ cite::entry(e=e) }}</li>
+            {%- endfor %}
+            </ul>
+        </section>
+    </main>
+    {%- endif -%}
+    {%- endif -%}
+{% endblock main_content %}

@@ -1,0 +1,38 @@
+{# Helpers for BibTeX-backed citations. See templates/shortcodes/cite.html. #}
+
+{%- macro clean(s) -%}
+{{ s | replace(from="{", to="") | replace(from="}", to="") | trim }}
+{%- endmacro clean -%}
+
+{# "Last, First and Last2, First2" -> "Last", "Last & Last2", or "Last et al." #}
+{%- macro short_authors(author) -%}
+{%- set names = author | split(pat=" and ") -%}
+{%- set first = names | first | split(pat=",") | first | trim -%}
+{%- if names | length == 1 -%}{{ self::clean(s=first) }}
+{%- elif names | length == 2 -%}{{ self::clean(s=first) }} &amp; {{ self::clean(s=names | last | split(pat=",") | first | trim) }}
+{%- else -%}{{ self::clean(s=first) }} et al.
+{%- endif -%}
+{%- endmacro short_authors -%}
+
+{# "Last, First Middle" -> "Last, F. M." #}
+{%- macro full_author(name) -%}
+{%- set parts = name | split(pat=",") -%}
+{{ self::clean(s=parts | first) }}
+{%- if parts | length > 1 -%}, {% for w in parts | last | trim | split(pat=" ") %}{{ w | truncate(length=1, end="") }}.{% if not loop.last %} {% endif %}{% endfor %}{%- endif -%}
+{%- endmacro full_author -%}
+
+{%- macro full_authors(author) -%}
+{%- set names = author | split(pat=" and ") -%}
+{%- for n in names -%}
+{%- if not loop.first -%}{% if loop.last %}{% if names | length > 2 %},{% endif %} &amp; {% else %}, {% endif %}{%- endif -%}
+{{ self::full_author(name=n | trim) }}
+{%- endfor -%}
+{%- endmacro full_authors -%}
+
+{%- macro entry(e) -%}
+{%- set t = e.tags -%}
+{{ self::full_authors(author=t.author) }} ({{ t.year }}).
+{% if t.url %}<a href="{{ t.url }}">{{ self::clean(s=t.title) }}</a>{% else %}{{ self::clean(s=t.title) }}{% endif %}.
+{%- set venue = t.booktitle | default(value=t.journal | default(value=t.howpublished | default(value=t.publisher | default(value="")))) -%}
+{%- if venue %} <em>{{ self::clean(s=venue) }}</em>{% if t.volume %}, {{ t.volume }}{% endif %}.{% endif -%}
+{%- endmacro entry -%}

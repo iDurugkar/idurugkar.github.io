@@ -12,6 +12,8 @@ Personal academic website for Ishan Durugkar (Research Scientist at Sony AI), bu
 ## Commands
 
 ### Local Development
+Use Zola 0.22.1, the version pinned in `.github/workflows/deploy.yml`. 0.23+ uses Tera 2, which the Apollo theme doesn't support, so builds fail.
+
 ```bash
 zola serve          # Serve locally at http://127.0.0.1:1111 with live reload
 zola build          # Build to public/
@@ -26,7 +28,7 @@ zola build          # Build to public/
 - `content/publications/_index.md` — Publications listing (uses custom template)
 - `content/publications/*.md` — Individual publication entries
 - `content/blog/_index.md` — Blog/writing section
-- `content/blog/*.md` — Individual blog posts (LaTeX via MathJax, enabled globally)
+- `content/blog/<slug>/index.md` — Individual blog posts, as page bundles (LaTeX via MathJax, enabled globally)
 
 ### Templates & Styling
 - `templates/index.html` — Homepage override (renders bio only, no post list)
@@ -76,3 +78,10 @@ tags = ["reinforcement-learning"]
 
 Use `$inline math$` and `$$display math$$` — MathJax renders both.
 ```
+
+### Blog Citations
+Posts with references are page bundles: `content/blog/<slug>/index.md` + `refs.bib` (BibTeX, `Last, First and ...` author format).
+- `{{ cite(key="bowling2023, ng1999") }}` → [Bowling et al., 2023; Ng et al., 1999] (like `\citep`)
+- `{{ citet(key="bowling2023") }}` → Bowling et al. (2023) (like `\citet`)
+- `templates/blog-page.html` appends a References section with only the cited entries, sorted by author. Unknown keys fail the build.
+- Override the .bib filename with `[extra] bibliography = "other.bib"`. Helpers live in `templates/macros/cite.html`.
