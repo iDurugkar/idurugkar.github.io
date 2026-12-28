@@ -66,6 +66,29 @@
     margin-bottom: 0.4em;
 }
 
+/* Footnotes: number and text on the same line (the theme has no footnote styles) */
+.footnote-definition {
+    display: grid;
+    grid-template-columns: 1.5em 1fr;
+    align-items: baseline;
+    margin-bottom: 0.5em;
+    font-size: 0.9em;
+}
+.footnote-definition > * {
+    grid-column: 2;
+    margin: 0;
+}
+.footnote-definition > .footnote-definition-label {
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
+    vertical-align: baseline;
+    font-size: 1em;
+}
+.footnote-definition > .footnote-definition-label::after {
+    content: ".";
+}
+
 /* Blog references (generated from colocated refs.bib by templates/blog-page.html) */
 .references ul {
     list-style: none;

@@ -9,7 +9,9 @@ tags = ["reinforcement-learning", "reward-design"]
 bibliography = "../three-kinds-of-rewards/refs.bib"
 +++
 
-As a researcher focused on reinforcement learning, one of the big challenges and questions that comes up whenever we want to train an agent for a new problem is one of how to design the environment so that we can train the agent with reinforcement learning (RL).
+<!-- What do I want to convey with this blog post? -->
+
+As a researcher focused on reinforcement learning (RL), one of the important challenges that comes up when training an agent for a new problem is of how to design the environment so that we can train the agent with RL.
 The most common paradigm for RL environments is to set it up as a Markov decision process, where an agent can observe the full state of the environment, take an action that causes the environment to transition to a new state, and also receive a scalar reward signal[^1]. 
 
 The most challenging part of designing such an environment is generally coming up with the appropriate [reward function](https://arxiv.org/abs/2104.13906).
